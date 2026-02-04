@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Veux-tu être ma Valentine ? 💘</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, #ff9a9e 0, #f6416c 35%, #1e1e2f 100%);
+      color: #fff;
+      overflow: hidden;
+    }
+
+    /* 💌 Carte principale */
+    .card {
+      position: relative;
+      background: rgba(15, 15, 35, 0.94);
+      border-radius: 26px;
+      padding: 2.6rem 2.2rem 2.4rem;
+      text-align: center;
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.55);
+      max-width: 460px;
+      width: 92%;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(16px);
+      animation: pop-in 0.8s ease-out;
+      overflow: hidden;
+    }
+
+    .subtitle {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      opacity: 0.7;
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      margin-bottom: 0.7rem;
+      line-height: 1.35;
+    }
+
+    .hint {
+      font-size: 0.85rem;
+      opacity: 0.8;
+      margin-bottom: 1.6rem;
+    }
+
+    /* 🧠 Zone de jeu (énorme) */
+    .playground {
+      position: relative;
+      width: 100%;
+      height: 260px;
+      margin-top: 0.5rem;
+    }
+
+    button {
+      position: absolute;
+      border: none;
+      padding: 0.75rem 1.7rem;
+      border-radius: 999px;
+      font-size: 1rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      user-select: none;
+    }
+
+    #yes-btn {
+      left: 18%;
+      top: 45%;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      color: #241325;
+      font-weight: 600;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+    }
+
+    #yes-btn:hover {
+      transform: scale(1.08) translateY(-2px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+    }
+
+    #no-btn {
+      left: 65%;
+      top: 45%;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+      pointer-events: auto;
+    }
+
+    /* 💥 Overlay après OUI */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, rgba(255, 154, 158, 0.25), rgba(0, 0, 0, 0.9));
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.45s ease;
+      z-index: 10;
+    }
+
+    .overlay.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .overlay-content {
+      background: rgba(12, 12, 30, 0.96);
+      border-radius: 26px;
+      padding: 2.4rem 2.6rem;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      animation: pop-in 0.5s ease-out;
+      max-width: 420px;
+      width: 90%;
+    }
+
+    .overlay-content h2 {
+      font-size: 1.9rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .overlay-content p {
+      font-size: 0.98rem;
+      opacity: 0.88;
+      margin-bottom: 1.2rem;
+    }
+
+    .small-note {
+      font-size: 0.8rem;
+      opacity: 0.7;
+    }
+
+    .ok-btn {
+      margin-top: 1.3rem;
+      border-radius: 999px;
+      border: none;
+      padding: 0.75rem 1.7rem;
+      background: linear-gradient(135deg, #ffecd2, #fcb69f);
+      color: #241325;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+    }
+
+    .ok-btn:hover {
+      transform: scale(1.03);
+    }
+
+    /* ❤️ Coeurs flottants */
+    .heart {
+      position: fixed;
+      font-size: 1.3rem;
+      opacity: 0.85;
+      animation: float-up linear infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes float-up {
+      0% {
+        transform: translateY(0) scale(0.7);
+        opacity: 0;
+      }
+      15% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-120vh) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    @keyframes pop-in {
+      0% {
+        transform: scale(0.8) translateY(20px);
+        opacity: 0;
+      }
+      100% {
+        transform: scale(1) translateY(0);
+        opacity: 1;
+      }
+    }
+
+    @media (max-width: 480px) {
+      h1 {
+        font-size: 1.45rem;
+      }
+      .playground {
+        height: 300px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ❤️ Carte -->
+  <div class="card" id="card">
+    <div class="subtitle">Question très sérieuse</div>
+    <h1>Veux-tu être ma Valentine&nbsp;? 💝</h1>
+    <p class="hint">(L’option “Non” est en grève aujourd’hui 👀)</p>
+
+    <div class="playground" id="playground">
+      <button id="yes-btn">Oui 💘</button>
+      <button id="no-btn">Non 🙅‍♀️</button>
+    </div>
+  </div>
+
+  <!-- 💥 Overlay -->
+  <div class="overlay" id="overlay">
+    <div class="overlay-content">
+      <h2>Je le savais 😏💘</h2>
+      <p>
+        Merci d’avoir choisi <strong>oui</strong>.<br />
+        À partir de maintenant, tu es officiellement ma Valentine.
+      </p>
+      <div class="small-note">
+        (Preuve enregistrée. Retour en arrière impossible 😌)
+      </div>
+      <button class="ok-btn" id="ok-btn">Fermer</button>
+    </div>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById("yes-btn");
+    const noBtn = document.getElementById("no-btn");
+    const playground = document.getElementById("playground");
+    const overlay = document.getElementById("overlay");
+    const okBtn = document.getElementById("ok-btn");
+
+    /* 🚫 Déplacement IMPOSSIBLE à attraper */
+    function moveNoButton() {
+      const rect = playground.getBoundingClientRect();
+      const btnRect = noBtn.getBoundingClientRect();
+      const padding = 15;
+
+      const maxX = rect.width - btnRect.width - padding;
+      const maxY = rect.height - btnRect.height - padding;
+
+      const newX = Math.random() * maxX;
+      const newY = Math.random() * maxY;
+
+      noBtn.style.left = `${newX}px`;
+      noBtn.style.top = `${newY}px`;
+    }
+
+    /* 🧠 Fuite anticipée */
+    playground.addEventListener("mousemove", (e) => {
+      const btnRect = noBtn.getBoundingClientRect();
+      const distance = Math.hypot(
+        e.clientX - (btnRect.left + btnRect.width / 2),
+        e.clientY - (btnRect.top + btnRect.height / 2)
+      );
+
+      if (distance < 100) {
+        moveNoButton();
+      }
+    });
+
+    /* Sécurité absolue */
+    noBtn.addEventListener("mouseenter", moveNoButton);
+    noBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      moveNoButton();
+    });
+
+    /* 📱 Mobile */
+    playground.addEventListener("touchstart", moveNoButton);
+
+    /* 💘 OUI */
+    yesBtn.addEventListener("click", () => {
+      overlay.classList.add("active");
+      yesBtn.disabled = true;
+      noBtn.disabled = true;
+    });
+
+    okBtn.addEventListener("click", () => {
+      overlay.classList.remove("active");
+    });
+
+    /* ❤️ Coeurs */
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.textContent = "❤";
+      heart.style.left = Math.random() * window.innerWidth + "px";
+      heart.style.bottom = "-40px";
+      heart.style.animationDuration = 5000 + Math.random() * 4000 + "ms";
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 9000);
+    }
+
+    setInterval(createHeart, 850);
+  </script>
+</body>
+</html>
